@@ -1,0 +1,28 @@
+{
+  "name": "@lopsta/settings",
+  "version": "0.1.0",
+  "description": "Universal, schema-validated, atomic settings persistence for Lopsta Node and Electron applications.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./schemas/settings-envelope.schema.json": "./schemas/settings-envelope.schema.json"
+  },
+  "files": [
+    "src/",
+    "schemas/",
+    "README.md",
+    "SETTINGS.md",
+    "SECURITY.md",
+    "TEST_REPORT.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --test test/*.test.js && node test/package-smoke.js"
+  },
+  "keywords": ["lopsta", "settings", "electron", "configuration", "json-schema"],
+  "license": "UNLICENSED"
+}

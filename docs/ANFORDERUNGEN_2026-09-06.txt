@@ -1,0 +1,94 @@
+review.003 soll weiter verbessert und verändert werden.
+
+I. Settings
+
+Die Tabs sollen geändert werden.
+
+1.
+Lizenz soll an das Ende der Tabs verschoben werden.
+
+2.
+Die Buttons für die Annahme und den Widerruf der Lizenz sollen geändert werden.
+Anstelle eines Buttons soll der Benutzer die Lizenz mit drei Switches annehmen.
+Switch 1 = "Ich habe die Lizenzbedingungen gelesen."
+Switch 2 = "Ich bin mir bewusst, dass es sich um experimentelle Software handelt, die schwerwiegende Fehler, Schwachstellen und Sicherheitslücken beinhalten kann."
+Switch 3 = "Ich bin mit den Lizenzbedingungen einverstanden."
+Switch 4 = "Ich werde die Software nach eigener Prüfung und auf eigenes Risiko verwenden."
+
+Die Annahme aller 4 Bedingungen ist erforderlich, um mit der App arbeiten zu können. Solange der Benutzer nicht allen 4 Bedingungen zugestimmt hat, soll unterhalb der Switches ein Button "Programm jetzt verlassen" stehen. Der Button schließt die App sofort.
+
+3. Der Tab "Speicherorte" und "Verhalten" soll zu einem Tab zusammengefasst werden. Der Tab soll in entsprechende Abschnitte unterteilt werden.
+
+4. Hinter dem Tab "Lizenz" soll ein weiterer Tab "Über lopsta" eingefügt werden.
+Der Tab soll drei Abschnitte enthalten. Er soll zunächst mich als Rechtsanwalt und Fachanwalt Nils Kassebohm aus Bonn und meine Tätigkeit als Strafverteidiger beschreiben. Er soll zudem beschreiben, dass ich seit 45 entusiastischer Software entwickler bin und gerne meine Arbeit durch selbstgeschriebene Programme und Skripte erleichtere und verbessern möchte. Als letzter Abschnitt soll Kontakt mit Adresse und Telefonnummer un einem kleinen Kontaktformular eingefügt werden.
+
+II. Timesheet
+Die Eingabe und die Berechnung von Timeheet muss verbessert werden.
+
+1.
+Dauer ist kein Wert in Stunden sondern ein im Fomrat HH:MM. Es gibt auch keinen Wert 1,5 oder 1.5 Stunden sondern nur 01:30. Intermuss immer mit vollen Minuten gerechnet werden. 01:30 ist folglich 90 Minuten. Die Dauer muss so eingegeben und so in den Auswertungen/Exporten angezeigt werden. In dem Eingabediealog kann eine keine Ein-/Ausgabe null geben. Das Feld kann lehr bleiben, oder muss eine Eingabe im Wert HH:MM enthalten. Als Eingabe soll auch ein reiner Minutenwert zB 95 für 01:35 welcher dann automatisch richtig in das Format HH:MM umgerechnet wird.
+
+2. 
+Anfang und Ende sollen so im Eingabeformular angepasst werden, dass das format HH:MM standard und dd.mm.jjjjTHH:MM optional ist und vom Benutzer nur dann verwendet werden soll, wenn ein Endzeitpunkt über eine Taggrenze hinweggeht. Die Regel ist, dass Anfang und Ende innerhalb eines Tages/datums liegen. Ist lediglich hh:mm als Format angegeben, soll bei der Speicherung das Datum austomatisch ergänzt werden. Es braucht aber keine Hinweise und Umwandlungsangebote in dem Dialog.
+Die Eingaben für Anfang und Ende sollen durch IconButtons (Uhr Icon) auf den Jetzt-Zeitpunkt gesetzt werden können.
+
+3.
+Die Eingabe des Datums »Datum« soll wahlweise in drei Formaten möglich sein iso yyyy-mm-dd oder deutsch dd.mm.yyyy oder als ISO-Zahl yyyyymmdd. Gespeichert und weiterverarbeitet werden soll das ISO Format (wie bisher.)
+Die Eingaben für Anfang und Ende sollen durch IconButton (Uhr Icon) auf den Jetzt-Zeitpunkt (Datum) gesetzt werden können.
+In der Anzeige soll ein Datum im deutschen Format dd.mm.yyyy ausgegeben werden.
+
+4.
+Datums und Zeiteingaben sollen eine Eingabehilfe (type="date" oder type="time") erhalten. Dabei muss sichergestellt sein, dass das Label dauerhaft verkleinert ist, damit es in der Anzeige nicht zu Überlagerungen kommt.
+
+5. Beträge sollen flexibel eingegeben werden können. 312 = 312.00; 312,00 = 312.00; 312.00 = 312.00. Unzulässig ist eine Eingabe mit Tausendertrenner zB: 1.012,00 ist unzulässig; 2,345.50 ist unzulässig.
+
+6.
+Die Berechnungsvorschau soll nur Berechnung heißen und unterhalb der ID stehen. 
+
+7.
+Die ID muss unveränderlich sein. Sie wir immer automatisch durch die App vergeben. Die ID soll der typischen lopsta GUID entsprechen. Erstelle für die Erstellung und Prüfung einer lopsta GUID ein eigenes, wiederverwendbares @lopsta/lopsta-guid npm Paket. das Paket soll universal und eigenständig pflegbar sein. Das Paket soll über meine Verdaccio Repo in lopsta-npm (d:\lopsta-npm\) bereitgestellt werden. Das Packet soll detailliert dokumentiert sein und sich im Aufbau und der Dokumentation an den übrigen lopsta npm Paketen orientieren.
+
+8. Metadaten
+Die ID soll als lopsta GUID mit dem einheitlichen Paket @lopsta/lopsta-guid automatisch vergeben werden, wenn der Benutzer eine neue Timesheet-Datei erzeugt. Wir eine Timesheet-Datei geöffnet, die keine lopsta GUID enthält, soll dem Benutzer die Möglichkeit angezeigt werden, eine Datei ID automatisch hinzuzufügen.
+
+Der Timesheet Name soll dem Dateinamen (ohne Extension entsprechen).
+
+Anfang und Ende: Die Label sollen nicht Gültigkeitszeitraum heißen. Es ist ein Bearbeitungszeitraum. Der Bearbeitungszeitraum soll einen präzisen Anfang (gespeichert) im Format yyyy-mm-ddTHH:MM. Bearbeitungszeitraum soll als Überschrift stehen und die Felder sollen die Labels Anfang und Ende erhalten. Für Ende ist keine Eingabe erfolgreich. Ist Ende leer wird als Ende der aktuelle Timestring angenommen. Die Eingabefelder sollen Auswahlkalender (type=date) erhalten. Gibt der Benutzer keine Anfangszeit an, soll diese automatisch auf die aktuelle Zeit ergänzt werden. Die Eingaben für Anfang und Ende sollen durch IconButtons (Uhr Icon) auf den Jetzt-Zeitpunkt gesetzt werden können.
+
+In den Metadaten soll ein Zusatzsfeld TEXT eingefügt werden, dass es dem Benutzer ermöglicht Hinweise zu dem Timesheet einzugeben. Hierzu braucht es in dem Tab Metadaten ein mehrzeiliges Eingabefeld. Eingaben im Markdownformat sollen zulässig sein.
+
+III.
+Anzeige und Ausgabe/Export der Timesheet einer Timesheet Tabelle.
+Alle Datum sollen im deutschen Format dd.mm.yyyy angezeigt/ausgegeben werden.
+Alle Zeitangaben, einschließlich Dauer sollen immer im Format HH:MM erfolgen. Auch bei einem Tagwechsel.
+Alle Beträge sollen immer mit zwei Nachkommastellen angegeben werden. Die Ausgabe soll im deutschen Format einschließlich Tausender Trenner erfolgen. Also 1.246,76.
+Die Spalten für Datum, Anfang, Ende, Dauer, Stundensatz, Satz und Betrag sollen immer eine fixe Breite haben. Die Spalte Betrag soll als »Honorar« bezeichnet werden.
+Die Spalten Stundensatz, Satz und Honorar sollen rechtsbündig ausgerichtet sein.
+Alle Zelleninhalte sollen vertikal top ausgerichtet sein, damit längere Beschreibungen mehrzeilig ausgegeben werden können, und die übrigen Eingaben weiterhin oben ausgerichtet in einer Zeile bleiben.
+Die Zusammenfassung Soll mit »Ergebnis« überschrieben sein und dann in einer Zeile Einträge: XXX, Gesamtdauer: XXX und Honorar insgesamt: XXX beinhalten.
+
+IV.
+Berechnung von Beträgen.
+Beträge haben immer zwei Nachkommastellen. Nötigenfalls muss auf zwei Nachkommastellen gerundet werden. Die Rundung muss kaufmännisch erfolgen: < 4 abrunden >= 5 aufrunden.
+
+V.
+Taktung:
+Die Behandlung der Taktung erfolgt falsch. Die Taktung bezieht sich nicht auf die Berechnung aller Timesheet-Einträge, sondern auf die Dauer jedes einzelnen Eintrages. Die Dauer des einzelnen Eintrages verändert sich entsprechend der Taktung. Bei einer Taktung von 5 Minuten ergeben sich folgende Beispiel:
+
+Zeitdauer tatsächlich 00:01 wird zu 00:05
+Zeitdauer tatsächlich 00:03 wird zu 00:05
+Zeitdauer tatsächlich 00:04 wird zu 00:05
+Zeitdauer tatsächlich 00:06 wird zu 00:10
+Zeitdauer tatsächlich 00:08 wird zu 00:10
+Zeitdauer tatsächlich 00:11 wird zu 00:15
+Zeitdauer tatsächlich 00:14 wird zu 00:14
+Zeitdauer tatsächlich 00:18 wird zu 00:20
+usw.
+
+Die Taktung wird nur bei der Auswertung/Ausgabe des Timesheets berücksichtigt und führt nur dort zu einer Neuberechnung der Dauer. Sie führt niemals dazu, dass die im Timesheet erfassten Daten geändert werden.
+
+VI.
+Export:
+Es soll zusätzlich ein Export als JSON und als XML angeboten werden.
+
+Gibt es noch Fragen, Klarstellungen oder Anregungen? Wenn nicht, kannst du review.003 entsprechend ändern.

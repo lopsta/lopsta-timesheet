@@ -1,0 +1,19 @@
+{
+  "name": "@lopsta/lizenz",
+  "version": "0.1.0",
+  "description": "Versioned local license definitions, acceptance records, and gate decisions for Lopsta applications.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./schemas/*": "./schemas/*"
+  },
+  "files": ["src/", "schemas/", "README.md", "ARCHITECTURE.md", "SECURITY.md"],
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check src/index.js && node --test test/*.test.js && node test/package-smoke.js"
+  },
+  "keywords": ["lopsta", "license", "acceptance", "settings"],
+  "license": "UNLICENSED"
+}

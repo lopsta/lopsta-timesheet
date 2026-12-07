@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lopsta://mcp/workspace/playlist-get-output/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "bindingId",
+    "repositoryId",
+    "playlist"
+  ],
+  "properties": {
+    "bindingId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{8,128}$"
+    },
+    "repositoryId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:-]{8,128}$"
+    },
+    "playlist": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "schemaVersion",
+        "id",
+        "repositoryId",
+        "name",
+        "description",
+        "revision",
+        "createdAt",
+        "updatedAt",
+        "items"
+      ],
+      "properties": {
+        "schema": {
+          "const": "lopsta-playlist"
+        },
+        "schemaVersion": {
+          "const": 1
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{8,128}$"
+        },
+        "repositoryId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._:-]{8,128}$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 10000
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "doknr",
+              "addedAt"
+            ],
+            "properties": {
+              "doknr": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 256
+              },
+              "addedAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "relativePath": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

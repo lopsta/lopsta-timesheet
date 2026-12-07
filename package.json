@@ -1,0 +1,100 @@
+{
+  "name": "lopsta-timesheet-v002",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Lopsta Timesheet – lokale Desktop-Workbench nach Fachkonzept v002",
+  "author": "Lopsta",
+  "license": "UNLICENSED",
+  "main": "electron/main.js",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "vite build && vite build --config vite.preload.config.js",
+    "start": "npm run build && electron .",
+    "app": "electron .",
+    "mcp": "electron . --mcp-stdio",
+    "test": "node --test test/unit/*.test.js test/contract/*.test.js test/integration/*.test.js",
+    "test:e2e": "node test/browser/electron.mjs",
+    "test:pack": "node scripts/package-smoke.mjs",
+    "check": "npm test && npm run build && npm run test:pack && npm run test:e2e && npm run test:e2e:sorting && npm run test:e2e:icons",
+    "package:win": "npm run build && electron-builder --win",
+    "package:linux": "npm run build && electron-builder --linux AppImage",
+    "package:mac": "npm run build && electron-builder --mac dmg",
+    "test:e2e:sorting": "node test/browser/sorting.mjs",
+    "test:e2e:icons": "node test/browser/icons.mjs",
+    "package:win:dir": "npm run build && electron-builder --win dir",
+    "package:win:installer": "npm run build && electron-builder --win nsis",
+    "test:installer": "node scripts/installer-smoke.mjs"
+  },
+  "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@fontsource/inter": "^5.2.5",
+    "@lopsta/electron-ipc": "0.1.0",
+    "@lopsta/lizenz": "0.1.0",
+    "@lopsta/lopsta-guid": "^0.1.0",
+    "@lopsta/mcp": "0.2.0",
+    "@lopsta/settings": "0.1.0",
+    "@lopsta/timesheet": "0.2.0",
+    "@mui/material": "^9.4.0",
+    "@reduxjs/toolkit": "^2.12.0",
+    "ajv": "^8.17.1",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-redux": "^9.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@vitejs/plugin-react": "^6.1.1",
+    "electron": "^44.2.0",
+    "electron-builder": "^26.0.12",
+    "playwright": "^1.55.1",
+    "vite": "^8.2.2"
+  },
+  "build": {
+    "appId": "de.lopsta.timesheet.v002",
+    "productName": "Lopsta Timesheet",
+    "directories": {
+      "output": "release"
+    },
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "assets/**/*",
+      "schemas/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "dir"
+      ],
+      "icon": "assets/lopsta-app.ico"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Office"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity"
+    },
+    "nsis": {
+      "artifactName": "Lopsta-Timesheet-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Lopsta Timesheet",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/lopsta-app.ico",
+      "uninstallerIcon": "assets/lopsta-app.ico"
+    }
+  }
+}

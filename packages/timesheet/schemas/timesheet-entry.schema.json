@@ -1,0 +1,73 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "lopsta://timesheet/timesheet-entry/v002",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "ID": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "DATUM": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "ANFANG": {
+      "type": "string",
+      "pattern": "^(|\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})$"
+    },
+    "ENDE": {
+      "type": "string",
+      "pattern": "^(|\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2})$"
+    },
+    "DAUER": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^(|\\d{2,}:[0-5]\\d)$"
+        },
+        {
+          "type": "number",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "STUNDENSATZ": {
+      "type": "number",
+      "minimum": 0
+    },
+    "SATZ": {
+      "enum": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9,
+        1
+      ]
+    },
+    "BESCHREIBUNG": {
+      "type": "string",
+      "maxLength": 20000
+    }
+  },
+  "required": [
+    "ID",
+    "DATUM",
+    "ANFANG",
+    "ENDE",
+    "DAUER",
+    "STUNDENSATZ",
+    "SATZ",
+    "BESCHREIBUNG"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lopsta://settings/envelope/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "scope", "subjectId", "schemaId", "schemaVersion", "revision", "updatedAt", "overrides"],
+  "properties": {
+    "format": { "const": "lopsta-settings" },
+    "formatVersion": { "const": 1 },
+    "scope": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$" },
+    "subjectId": { "type": ["string", "null"] },
+    "schemaId": { "type": "string", "minLength": 1 },
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "revision": { "type": "integer", "minimum": 1 },
+    "updatedAt": { "type": "string", "format": "date-time" },
+    "overrides": { "type": "object" }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$id": "lopsta://lizenz/license-acceptance/v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["licenseId", "licenseVersion", "licenseContentHash", "readAt", "acceptedAt", "revokedAt"],
+  "properties": {
+    "licenseId": { "type": ["string", "null"] },
+    "licenseVersion": { "type": ["string", "null"] },
+    "licenseContentHash": { "type": ["string", "null"] },
+    "readAt": { "type": ["string", "null"] },
+    "acceptedAt": { "type": ["string", "null"] },
+    "revokedAt": { "type": ["string", "null"] }
+  }
+}

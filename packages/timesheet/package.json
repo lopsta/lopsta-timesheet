@@ -1,0 +1,28 @@
+{
+  "name": "@lopsta/timesheet",
+  "version": "0.2.0",
+  "type": "module",
+  "license": "UNLICENSED",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./node": "./src/node.js",
+    "./schemas/*": "./schemas/*"
+  },
+  "bin": {
+    "lopsta-timesheet": "./src/cli.js"
+  },
+  "files": [
+    "src",
+    "schemas",
+    "README.md",
+    "ARCHITECTURE.md",
+    "SECURITY.md"
+  ],
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "docx": "^9.5.1",
+    "trash": "^9.0.0",
+    "@lopsta/lopsta-guid": "^0.1.0"
+  }
+}

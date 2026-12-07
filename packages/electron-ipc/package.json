@@ -1,0 +1,41 @@
+{
+  "name": "@lopsta/electron-ipc",
+  "version": "0.1.0",
+  "description": "Hardened reusable Electron IPC runtime for Lopsta applications.",
+  "type": "module",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./preload": {
+      "require": "./preload/index.cjs",
+      "default": "./preload/index.cjs"
+    }
+  },
+  "files": [
+    "src",
+    "preload",
+    "docs",
+    "examples",
+    "README.md",
+    "IPC.md",
+    "SECURITY.md",
+    "MIGRATION_REVIEW_004.md",
+    "TEST_REPORT.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "npm test && node ./test/package-smoke.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "electron": ">=29"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    }
+  },
+  "license": "UNLICENSED"
+}

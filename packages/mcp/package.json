@@ -1,0 +1,39 @@
+{
+  "name": "@lopsta/mcp",
+  "version": "0.2.0",
+  "description": "Single hardened MCP 2026-07-28 server for Lopsta tools and repository workspaces.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "lopsta-mcp": "./bin/lopsta-mcp.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./server": "./src/mcp/server.js",
+    "./providers": "./src/providers/index.js",
+    "./timesheet": "./src/timesheet.js",
+    "./config": "./src/config/index.js",
+    "./schemas/*": "./schemas/*"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "schemas/",
+    "docs/",
+    "README.md",
+    "ARCHITECTURE.md",
+    "SECURITY.md",
+    "TEST_REPORT.md",
+    "RELEASE_REPORT.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check bin/lopsta-mcp.js && node --check src/index.js && node --test test/*.test.js",
+    "smoke": "node ./bin/lopsta-mcp.js --help"
+  },
+  "dependencies": {}
+}

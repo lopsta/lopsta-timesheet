@@ -1,0 +1,4 @@
+#!/usr/bin/env node
+import { loadMcpConfig, createConfiguredMcpServer } from '../src/index.js';
+function help(){console.log(`lopsta-mcp 0.1.0\n\nUsage:\n  lopsta-mcp serve --config <absolute-config.json>\n  lopsta-mcp --help\n\nMCP protocol: 2026-07-28 modern stdio tools subset only. No legacy initialize handshake.`);}
+const args=process.argv.slice(2);if(args.length===0||args.includes('--help')||args.includes('-h')){help();process.exit(0);}if(args[0]!=='serve'){console.error('Unknown command.');process.exit(64);}const i=args.indexOf('--config');if(i<0||!args[i+1]){console.error('--config is required.');process.exit(64);}try{const config=await loadMcpConfig(args[i+1]);const server=createConfiguredMcpServer(config);server.on('error',(error)=>console.error(`[lopsta-mcp] ${error?.stack??error}`));await server.serveStdio();}catch(error){console.error(`${error?.code??'MCP_START_FAILED'}: ${error?.message??String(error)}`);process.exit(70);}

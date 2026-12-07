@@ -1,0 +1,353 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "lopsta://timesheet/export-result/v002",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "mandate": {
+      "type": "string"
+    },
+    "reference": {
+      "type": "string"
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ]
+    },
+    "documentId": {
+      "type": "string"
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "orientation",
+        "margins",
+        "fontFamily"
+      ],
+      "properties": {
+        "orientation": {
+          "enum": [
+            "portrait",
+            "landscape"
+          ]
+        },
+        "fontFamily": {
+          "enum": [
+            "Arial",
+            "Calibri",
+            "Times New Roman",
+            "Verdana",
+            "Georgia",
+            "Inter"
+          ]
+        },
+        "margins": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ],
+          "properties": {
+            "top": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "right": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "bottom": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "left": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 50
+            }
+          }
+        }
+      }
+    },
+    "timesheetName": {
+      "type": "string"
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "label"
+      ]
+    },
+    "columns": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "showStart": {
+          "type": "boolean"
+        },
+        "showEnd": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "showStart",
+        "showEnd"
+      ]
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "entry": {},
+          "canonicalStart": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "canonicalEnd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "derivedStart": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "derivedEnd": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "actualMinutes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billableMinutes": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "amountDisplay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "timeState": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "start": {
+                "type": "string"
+              },
+              "end": {
+                "type": "string"
+              },
+              "issue": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "start",
+              "end",
+              "issue"
+            ]
+          },
+          "durationDisplay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "billableDurationDisplay": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "entry",
+          "canonicalStart",
+          "canonicalEnd",
+          "derivedStart",
+          "derivedEnd",
+          "actualMinutes",
+          "billableMinutes",
+          "amountDisplay",
+          "timeState",
+          "durationDisplay",
+          "billableDurationDisplay"
+        ]
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "actualMinutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "billableMinutes": {
+          "type": "number",
+          "minimum": 0
+        },
+        "amountDisplay": {
+          "type": "string"
+        },
+        "entryCount": {
+          "type": "integer"
+        },
+        "invalidCount": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "actualMinutes",
+        "billableMinutes",
+        "amountDisplay",
+        "entryCount",
+        "invalidCount"
+      ]
+    },
+    "lintSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "errors": {
+          "type": "integer"
+        },
+        "warnings": {
+          "type": "integer"
+        },
+        "suggestions": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "errors",
+        "warnings",
+        "suggestions"
+      ]
+    },
+    "text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "mandate",
+    "reference",
+    "validity",
+    "documentId",
+    "layout",
+    "timesheetName",
+    "period",
+    "columns",
+    "rows",
+    "summary",
+    "lintSummary"
+  ]
+}
